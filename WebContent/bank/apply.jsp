@@ -1,3 +1,4 @@
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
    
@@ -35,7 +36,7 @@ IBM AltoroJ
 		
 				if (error != null && error.trim().length() > 0){
 					request.getSession().removeAttribute("loginError");
-					out.print(error);
+					out.print(Encode.forHtml(error));
 				}
 			%>
 			</span></p>			
