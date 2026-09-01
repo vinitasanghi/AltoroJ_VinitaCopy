@@ -4,6 +4,7 @@ import java.nio.charset.Charset;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.security.SecureRandom;
 import java.util.Random;
 import java.util.StringTokenizer;
 import javax.servlet.http.Cookie;
@@ -145,7 +146,7 @@ public class OperationsUtil {
 	
 	public static String makeRandomString() {
 	    byte[] array = new byte[7]; // length is bounded by 7
-	    new Random().nextBytes(array);
+	    new SecureRandom().nextBytes(array);
 	    String generatedString = new String(array, Charset.forName("UTF-8"));
 	 
 	    return generatedString;
