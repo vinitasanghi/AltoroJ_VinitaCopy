@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+<%@ page import="java.util.logging.Logger, java.util.logging.Level" %>
    
 <%
 /**
@@ -35,7 +36,9 @@ IBM AltoroJ
 		
 				if (error != null && error.trim().length() > 0){
 					request.getSession().removeAttribute("loginError");
-					out.print(error);
+					                    // Optionally log the full error message securely
+                    // Logger.log(Level.SEVERE, "Login error: " + error);
+                    out.print("An error occurred while processing your request.");
 				}
 			%>
 			</span></p>			
