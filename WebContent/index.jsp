@@ -53,13 +53,19 @@ IBM AltoroJ
 	                 {
 	                	 shell = "cmd";
 	                	 shellarg = "/c";
-	                	 command = "type \"" + path + "\\" + content + "\"";
+	                	 // Sanitize user-provided 'path' and 'content' to allow only safe characters. Developers should update the regex as needed.
+                 String sanitizedPath = path.replaceAll("[^a-zA-Z0-9_./\\-]", "");
+                 String sanitizedContent = content.replaceAll("[^a-zA-Z0-9_.-]", "");
+                 command = "type \"" + sanitizedPath + "\\" + sanitizedContent + "\"";
 	                 }
 	                 else
 	                 {
 	                	 shell = "bash";
 	                	 shellarg = "-c";
-	                	 command = "cat '" + path + "/" + content +"'";
+	                	 // Sanitize user-provided 'path' and 'content' to allow only safe characters. Developers should update the regex as needed.
+                 String sanitizedPath = path.replaceAll("[^a-zA-Z0-9_./\\-]", "");
+                 String sanitizedContent = content.replaceAll("[^a-zA-Z0-9_.-]", "");
+                 command = "cat '" + sanitizedPath + "/" + sanitizedContent + "'";
 	                 }
 
 	                 Process proc = Runtime.getRuntime().exec(new String[] {shell, shellarg, command});
